@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekanyarit Hotel - The Star</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --dark-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --accent-yellow: #fbbc04;
+            --dark-yellow: #f9ab00;
+            --light-yellow: #fff8e1;
+            --dark: #202124;
+            --light: #ffffff;
+            --gray: #5f6368;
+            --light-gray: #f8f9fa;
+            --border: #dadce0;
+            --success: #34a853;
+            --mpesa-green: #00a650;
+            --mpesa-dark-green: #007a39;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-size: 24px;
+            position: relative;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--accent-yellow);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-links a.active {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-yellow);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-yellow);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-mpesa {
+            background: var(--mpesa-green);
+            color: white;
+        }
+        
+        .btn-mpesa:hover {
+            background: var(--mpesa-dark-green);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.8), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        input, select {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--dark-blue);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-yellow);
+            border-radius: 2px;
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .room-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+            position: relative;
+        }
+        
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .room-details {
+            padding: 20px;
+        }
+        
+        .room-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+        
+        .room-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .room-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .price span {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: normal;
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin: 60px 0;
+        }
+        
+        #hotel-map {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--light-blue);
+            padding: 60px 0;
+            border-radius: 10px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            min-height: 120px;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Stars Animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .form-actions .btn {
+            flex: 1;
+        }
+        
+        /* Booking Page */
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 150px;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -75px;
+            width: 150px;
+            height: 2px;
+            background: var(--border);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+            border: 2px solid var(--border);
+        }
+        
+        .step.active .step-number {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .step.completed .step-number {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .step.completed:not(:last-child)::after {
+            background: var(--success);
+        }
+        
+        .booking-form-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .booking-summary {
+            background: var(--light-blue);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Profile */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-menu {
+            list-style: none;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .profile-menu a {
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .profile-menu a:hover, .profile-menu a.active {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .profile-main {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .booking-history {
+            margin-top: 30px;
+        }
+        
+        .booking-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .booking-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .status-confirmed {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .status-completed {
+            background: #e6f4ea;
+            color: var(--success);
+        }
+        
+        /* Payment Method Styles */
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+        
+        .payment-option input[type="radio"]:checked + label {
+            border-color: var(--primary-blue);
+            background-color: var(--light-blue);
+        }
+        
+        .mpesa-brand {
+            background: linear-gradient(135deg, var(--mpesa-green), var(--mpesa-dark-green));
+            color: white;
+        }
+        
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fa-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" data-page="home">
+                    <div class="logo-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">Ekanyarit Hotel</div>
+                        <div class="logo-subtitle">The Star of Lodwar</div>
+                    </div>
+                </div>
+                
+                <nav class="nav-links">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="rooms">Rooms & Suites</a>
+                    <a href="#" class="nav-link" data-page="amenities">Amenities</a>
+                    <a href="#" class="nav-link" data-page="gallery">Gallery</a>
+                    <a href="#" class="nav-link" data-page="contact">Contact</a>
+                </nav>
+                
+                <div class="header-actions" id="header-actions">
+                    <button class="btn btn-outline" id="login-btn"><i class="fas fa-user"></i> Login</button>
+                    <button class="btn btn-primary" id="book-now-btn"><i class="fas fa-calendar-alt"></i> Book Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Experience Luxury in the Heart of Lodwar</h1>
+                <p>Ekanyarit Hotel offers premium accommodation with modern amenities, exceptional service, and breathtaking views of Turkana County.</p>
+                
+                <div class="search-box">
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label for="check-in">Check-in</label>
+                            <input type="date" id="check-in">
+                        </div>
+                        <div class="form-group">
+                            <label for="check-out">Check-out</label>
+                            <input type="date" id="check-out">
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests">
+                                <option>1 Adult</option>
+                                <option>2 Adults</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>2 Adults, 2 Children</option>
+                                <option>3+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-type">Room Type</label>
+                            <select id="room-type">
+                                <option>All Rooms</option>
+                                <option>Standard Room</option>
+                                <option>Deluxe Room</option>
+                                <option>Executive Suite</option>
+                                <option>Presidential Suite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="check-availability-btn" style="margin-top: 20px; width: 100%;">
+                        <i class="fas fa-search"></i> Check Availability
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Rooms Preview -->
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Our Rooms & Suites</h2>
+                
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Most Popular</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Standard Room</h3>
+                            <p>Comfortable and affordable accommodation with all essential amenities.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 2 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 25 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 4,500 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="standard">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Best Value</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Deluxe Room</h3>
+                            <p>Spacious rooms with premium amenities and stunning views.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 3 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 35 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 7,200 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="deluxe">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Luxury</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Executive Suite</h3>
+                            <p>Luxurious suite with separate living area and premium services.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 4 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 55 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 12,500 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="executive">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <h2 class="section-title">Our Location</h2>
+                <p style="text-align: center; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Ekanyarit Hotel is conveniently located in the heart of Lodwar town, providing easy access to local attractions, businesses, and transportation hubs.
+                </p>
+                <div id="hotel-map"></div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Rooms Page -->
+    <section id="rooms" class="page">
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Rooms & Suites</h2>
+                <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Discover our range of beautifully appointed rooms and suites, each designed to provide the perfect blend of comfort, style, and functionality for your stay.
+                </p>
+                
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Most Popular</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Standard Room</h3>
+                            <p>Our Standard Rooms offer comfortable and affordable accommodation with all essential amenities for a pleasant stay.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 2 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 25 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i> 1 Double Bed
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 4,500 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="standard">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Best Value</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Deluxe Room</h3>
+                            <p>Spacious Deluxe Rooms with premium amenities, comfortable seating area, and stunning views of Lodwar town.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 3 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 35 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i> 1 King Bed
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 7,200 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="deluxe">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Luxury</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Executive Suite</h3>
+                            <p>Luxurious suite with separate living area, premium services, and exclusive amenities for the discerning traveler.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 4 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 55 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i> 1 King Bed + Sofa Bed
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 12,500 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="executive">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                            <div class="room-badge">Premium</div>
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Presidential Suite</h3>
+                            <p>Our most luxurious accommodation with separate bedroom, living room, dining area, and premium services.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i> 4 Guests
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-ruler-combined"></i> 85 m²
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i> 1 King Bed + Extra Bed
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> Free WiFi
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                <div class="price">Ksh 18,000 <span>/ night</span></div>
+                                <button class="btn btn-primary book-room-btn" data-room="presidential">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Amenities Page -->
+    <section id="amenities" class="page">
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Hotel Amenities</h2>
+                <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Ekanyarit Hotel offers a wide range of amenities to ensure a comfortable and memorable stay for all our guests.
+                </p>
+                
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Swimming Pool</h3>
+                            <p>Relax and unwind in our outdoor swimming pool, perfect for a refreshing dip after a long day.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-sun"></i> Outdoor
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i> 7am - 9pm
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Fitness Center</h3>
+                            <p>Stay active during your stay with our fully-equipped fitness center featuring modern exercise equipment.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-dumbbell"></i> Cardio & Weights
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i> 24/7 Access
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Restaurant & Bar</h3>
+                            <p>Enjoy delicious local and international cuisine at our on-site restaurant and bar.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-utensils"></i> Multiple Cuisines
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i> 6am - 11pm
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-card">
+                        <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        </div>
+                        <div class="room-details">
+                            <h3 class="room-name">Conference Facilities</h3>
+                            <p>Host your business meetings and events in our modern conference rooms with full AV support.</p>
+                            <div class="room-features">
+                                <div class="feature">
+                                    <i class="fas fa-users"></i> Up to 100 People
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-wifi"></i> High-Speed Internet
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Gallery Page -->
+    <section id="gallery" class="page">
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Photo Gallery</h2>
+                <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Take a visual tour of Ekanyarit Hotel and discover our beautiful accommodations, amenities, and surroundings.
+                </p>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel Exterior">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Standard Room">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Deluxe Room">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Executive Suite">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Swimming Pool">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fitness Center">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Restaurant">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Conference Room">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                
+                <div class="contact-section">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3 style="color: var(--primary-blue); margin-bottom: 20px;">Get In Touch</h3>
+                            <p>We're here to assist you with any inquiries about our hotel, services, or bookings.</p>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>Lodwar Town Center, Turkana County, Kenya</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+254 701 063 448</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@ekanyarithotel.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-tripadvisor"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h3 style="color: var(--primary-blue); margin-bottom: 20px;">Send Us a Message</h3>
+                            <form id="contact-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Full Name</label>
+                                        <input type="text" id="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject</label>
+                                    <input type="text" id="subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Booking Page -->
+    <section id="booking" class="page">
+        <section class="main-content">
+            <div class="container">
+                <h2 class="section-title">Book Your Stay</h2>
+                
+                <div class="booking-steps">
+                    <div class="step active" id="step-1">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Room Selection</div>
+                    </div>
+                    <div class="step" id="step-2">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Guest Details</div>
+                    </div>
+                    <div class="step" id="step-3">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Payment</div>
+                    </div>
+                    <div class="step" id="step-4">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Confirmation</div>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Room Selection -->
+                <div class="booking-form-section" id="step-1-content">
+                    <h3 style="margin-bottom: 20px;">Select Your Room</h3>
+                    <div class="rooms-grid">
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                                <div class="room-badge">Most Popular</div>
+                            </div>
+                            <div class="room-details">
+                                <h3 class="room-name">Standard Room</h3>
+                                <p>Comfortable and affordable accommodation with all essential amenities.</p>
+                                <div class="room-features">
+                                    <div class="feature">
+                                        <i class="fas fa-user-friends"></i> 2 Guests
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-ruler-combined"></i> 25 m²
+                                    </div>
+                                </div>
+                                <div class="room-price">
+                                    <div class="price">Ksh 4,500 <span>/ night</span></div>
+                                    <button class="btn btn-primary select-room-btn" data-room="standard">Select</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                                <div class="room-badge">Best Value</div>
+                            </div>
+                            <div class="room-details">
+                                <h3 class="room-name">Deluxe Room</h3>
+                                <p>Spacious rooms with premium amenities and stunning views.</p>
+                                <div class="room-features">
+                                    <div class="feature">
+                                        <i class="fas fa-user-friends"></i> 3 Guests
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-ruler-combined"></i> 35 m²
+                                    </div>
+                                </div>
+                                <div class="room-price">
+                                    <div class="price">Ksh 7,200 <span>/ night</span></div>
+                                    <button class="btn btn-primary select-room-btn" data-room="deluxe">Select</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="room-card">
+                            <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                                <div class="room-badge">Luxury</div>
+                            </div>
+                            <div class="room-details">
+                                <h3 class="room-name">Executive Suite</h3>
+                                <p>Luxurious suite with separate living area and premium services.</p>
+                                <div class="room-features">
+                                    <div class="feature">
+                                        <i class="fas fa-user-friends"></i> 4 Guests
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-ruler-combined"></i> 55 m²
+                                    </div>
+                                </div>
+                                <div class="room-price">
+                                    <div class="price">Ksh 12,500 <span>/ night</span></div>
+                                    <button class="btn btn-primary select-room-btn" data-room="executive">Select</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Guest Details -->
+                <div class="booking-form-section" id="step-2-content" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">Guest Information</h3>
+                    <form id="guest-details-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">First Name</label>
+                                <input type="text" id="first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name</label>
+                                <input type="text" id="last-name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guest-email">Email Address</label>
+                                <input type="email" id="guest-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guest-phone">Phone Number</label>
+                                <input type="tel" id="guest-phone" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guest-country">Country</label>
+                                <input type="text" id="guest-country" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guest-id">ID/Passport Number</label>
+                                <input type="text" id="guest-id" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-requests">Special Requests</label>
+                            <textarea id="special-requests" placeholder="Any special requests or requirements..."></textarea>
+                        </div>
+                    </form>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-outline" id="back-to-step-1">Back</button>
+                        <button class="btn btn-primary" id="proceed-to-step-3">Continue to Payment</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Payment -->
+                <div class="booking-form-section" id="step-3-content" style="display: none;">
+                    <h3 style="margin-bottom: 20px;">Payment Details</h3>
+                    
+                    <div class="booking-summary">
+                        <h4 style="margin-bottom: 15px;">Booking Summary</h4>
+                        <div class="summary-item">
+                            <span>Room Type:</span>
+                            <span id="summary-room-type">Standard Room</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Check-in:</span>
+                            <span id="summary-check-in">2023-10-15</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Check-out:</span>
+                            <span id="summary-check-out">2023-10-17</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Nights:</span>
+                            <span id="summary-nights">2</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Guests:</span>
+                            <span id="summary-guests">2 Adults</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="summary-total">Ksh 9,000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method Selection -->
+                    <div class="payment-method-selection" style="margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px;">Select Payment Method</h4>
+                        <div class="payment-options" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                            <div class="payment-option" style="flex: 1;">
+                                <input type="radio" id="mpesa-payment" name="payment-method" value="mpesa" checked>
+                                <label for="mpesa-payment" style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 2px solid var(--primary-blue); border-radius: 8px; cursor: pointer;">
+                                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--mpesa-green), var(--mpesa-dark-green)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: bold;">M-Pesa</div>
+                                        <div style="font-size: 14px; color: var(--gray);">Pay with your M-Pesa account</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="payment-option" style="flex: 1;">
+                                <input type="radio" id="card-payment" name="payment-method" value="card">
+                                <label for="card-payment" style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer;">
+                                    <div style="width: 40px; height: 40px; background: var(--light-blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: bold;">Credit/Debit Card</div>
+                                        <div style="font-size: 14px; color: var(--gray);">Pay with your card</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- M-Pesa Payment Form -->
+                    <div id="mpesa-payment-form">
+                        <div class="form-group">
+                            <label for="mpesa-phone">M-Pesa Phone Number</label>
+                            <input type="tel" id="mpesa-phone" placeholder="07XX XXX XXX" required>
+                            <small style="color: var(--gray);">You will receive a payment prompt on this number</small>
+                        </div>
+                        <div class="payment-info" style="background: var(--light-yellow); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                <i class="fas fa-info-circle" style="color: var(--accent-yellow);"></i>
+                                <span style="font-weight: bold;">Payment Instructions</span>
+                            </div>
+                            <ol style="margin-left: 20px; font-size: 14px;">
+                                <li>Enter your M-Pesa registered phone number</li>
+                                <li>Click "Pay with M-Pesa" to initiate payment</li>
+                                <li>Check your phone for the M-Pesa prompt</li>
+                                <li>Enter your M-Pesa PIN to complete payment</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Payment Form -->
+                    <form id="card-payment-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry-date">Expiry Date</label>
+                                <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-outline" id="back-to-step-2">Back</button>
+                        <button class="btn btn-primary" id="proceed-to-step-4">Pay with M-Pesa</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Confirmation -->
+                <div class="booking-form-section" id="step-4-content" style="display: none; text-align: center;">
+                    <div style="font-size: 80px; color: var(--success); margin-bottom: 20px;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 style="margin-bottom: 20px;">Booking Confirmed!</h3>
+                    <p style="margin-bottom: 30px;">Thank you for your booking. A confirmation email has been sent to your email address.</p>
+                    <div class="booking-summary">
+                        <h4 style="margin-bottom: 15px;">Booking Details</h4>
+                        <div class="summary-item">
+                            <span>Booking Reference:</span>
+                            <span id="confirmation-booking-ref">EKH-2023-789456</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Room Type:</span>
+                            <span id="confirmation-room-type">Standard Room</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Check-in:</span>
+                            <span id="confirmation-check-in">2023-10-15</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Check-out:</span>
+                            <span id="confirmation-check-out">2023-10-17</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total Amount:</span>
+                            <span id="confirmation-total">Ksh 9,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions" style="justify-content: center; margin-top: 30px;">
+                        <button class="btn btn-primary" id="back-to-home">Return to Home</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Profile Page -->
+    <section id="profile" class="page">
+        <section class="main-content">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">GE</div>
+                    <h2 id="profile-name">Geofrey Ekai</h2>
+                    <p id="profile-email">geofreyekai@gmail.com</p>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <ul class="profile-menu">
+                            <li><a href="#" class="active" data-profile-tab="overview">Overview</a></li>
+                            <li><a href="#" data-profile-tab="bookings">My Bookings</a></li>
+                            <li><a href="#" data-profile-tab="preferences">Preferences</a></li>
+                            <li><a href="#" data-profile-tab="security">Security</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="profile-main">
+                        <!-- Overview Tab -->
+                        <div id="overview-tab" class="profile-tab active">
+                            <h3 style="margin-bottom: 20px;">Account Overview</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profile-first-name">First Name</label>
+                                    <input type="text" id="profile-first-name" value="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-last-name">Last Name</label>
+                                    <input type="text" id="profile-last-name" value="Doe">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email-input">Email Address</label>
+                                <input type="email" id="profile-email-input" value="john.doe@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-phone">Phone Number</label>
+                                <input type="tel" id="profile-phone" value="+254 712 345 678">
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                        
+                        <!-- Bookings Tab -->
+                        <div id="bookings-tab" class="profile-tab">
+                            <h3 style="margin-bottom: 20px;">My Bookings</h3>
+                            <div class="booking-history">
+                                <div class="booking-card">
+                                    <div class="booking-header">
+                                        <div>
+                                            <h4>Standard Room</h4>
+                                            <p>Booking Ref: EKH-2023-789456</p>
+                                        </div>
+                                        <div class="booking-status status-completed">Completed</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Check-in:</span>
+                                        <span>Oct 15, 2023</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Check-out:</span>
+                                        <span>Oct 17, 2023</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Total:</span>
+                                        <span>Ksh 9,000</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="booking-card">
+                                    <div class="booking-header">
+                                        <div>
+                                            <h4>Deluxe Room</h4>
+                                            <p>Booking Ref: EKH-2023-654321</p>
+                                        </div>
+                                        <div class="booking-status status-confirmed">Confirmed</div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Check-in:</span>
+                                        <span>Nov 20, 2023</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Check-out:</span>
+                                        <span>Nov 22, 2023</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Total:</span>
+                                        <span>Ksh 14,400</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Preferences Tab -->
+                        <div id="preferences-tab" class="profile-tab">
+                            <h3 style="margin-bottom: 20px;">Preferences</h3>
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <select id="language">
+                                    <option>English</option>
+                                    <option>Swahili</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="currency">Currency</label>
+                                <select id="currency">
+                                    <option>Kenyan Shilling (Ksh)</option>
+                                    <option>US Dollar ($)</option>
+                                    <option>Euro (€)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="newsletter" checked> 
+                                    Subscribe to newsletter
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="special-offers" checked> 
+                                    Receive special offers
+                                </label>
+                            </div>
+                            <button class="btn btn-primary">Save Preferences</button>
+                        </div>
+                        
+                        <!-- Security Tab -->
+                        <div id="security-tab" class="profile-tab">
+                            <h3 style="margin-bottom: 20px;">Security</h3>
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password">
+                            </div>
+                            <button class="btn btn-primary">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Ekanyarit Hotel</h3>
+                    <p>The Star of Lodwar, offering premium accommodation with modern amenities and exceptional service in the heart of Turkana County.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="rooms">Rooms & Suites</a></li>
+                        <li><a href="#" data-page="amenities">Amenities</a></li>
+                        <li><a href="#" data-page="gallery">Gallery</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Lodwar Town Center, Turkana</li>
+                        <li><i class="fas fa-phone"></i> +254 701 063 448</li>
+                        <li><i class="fas fa-envelope"></i> info@ekanyarithotel.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for special offers and updates.</p>
+                    <div style="display: flex; margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="flex: 1; border-radius: 6px 0 0 6px; border: none; padding: 10px;">
+                        <button class="btn btn-primary" style="border-radius: 0 6px 6px 0;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Ekanyarit Hotel - The Star. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-login-modal">&times;</button>
+            <h2 class="modal-title">Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="#" id="show-register" style="color: var(--primary-blue);">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-register-modal">&times;</button>
+            <h2 class="modal-title">Create an Account</h2>
+            <form id="register-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="register-first-name">First Name</label>
+                        <input type="text" id="register-first-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-last-name">Last Name</label>
+                        <input type="text" id="register-last-name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="#" id="show-login" style="color: var(--primary-blue);">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Application State
+        const appState = {
+            currentUser: null,
+            bookingData: {
+                roomType: '',
+                checkIn: '',
+                checkOut: '',
+                guests: '',
+                totalNights: 0,
+                totalAmount: 0,
+                guestDetails: {},
+                paymentDetails: {}
+            },
+            rooms: {
+                standard: { name: 'Standard Room', price: 4500 },
+                deluxe: { name: 'Deluxe Room', price: 7200 },
+                executive: { name: 'Executive Suite', price: 12500 },
+                presidential: { name: 'Presidential Suite', price: 18000 }
+            }
+        };
+
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position and size
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Initialize map
+        function initMap() {
+            // Coordinates for Lodwar, Kenya
+            const lodwarCoords = [3.1193, 35.5965];
+            
+            // Create map
+            const map = L.map('hotel-map').setView(lodwarCoords, 14);
+            
+            // Add tile layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Add marker for hotel
+            L.marker(lodwarCoords)
+                .addTo(map)
+                .bindPopup('<b>Ekanyarit Hotel</b><br>The Star of Lodwar')
+                .openPopup();
+        }
+        
+        // Page navigation
+        function navigateToPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // If it's not the profile page, update the nav
+            if (pageId !== 'profile') {
+                document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Update header based on login state
+        function updateHeader() {
+            const headerActions = document.getElementById('header-actions');
+            
+            if (appState.currentUser) {
+                headerActions.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${appState.currentUser.firstName.charAt(0)}${appState.currentUser.lastName.charAt(0)}</div>
+                        <span>${appState.currentUser.firstName}</span>
+                    </div>
+                    <button class="btn btn-outline" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                `;
+                
+                // Add logout event
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            } else {
+                headerActions.innerHTML = `
+                    <button class="btn btn-outline" id="login-btn"><i class="fas fa-user"></i> Login</button>
+                    <button class="btn btn-primary" id="book-now-btn"><i class="fas fa-calendar-alt"></i> Book Now</button>
+                `;
+                
+                // Add login event
+                document.getElementById('login-btn').addEventListener('click', () => {
+                    document.getElementById('login-modal').classList.add('active');
+                });
+                
+                // Add book now event
+                document.getElementById('book-now-btn').addEventListener('click', () => {
+                    navigateToPage('booking');
+                });
+            }
+        }
+        
+        // Login function
+        function login(email, password) {
+            // In a real app, this would be an API call
+            // For demo purposes, we'll use localStorage
+            const users = JSON.parse(localStorage.getItem('ekanyarit_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                appState.currentUser = user;
+                localStorage.setItem('ekanyarit_current_user', JSON.stringify(user));
+                updateHeader();
+                document.getElementById('login-modal').classList.remove('active');
+                
+                // Update profile page if needed
+                if (document.getElementById('profile').classList.contains('active')) {
+                    updateProfilePage();
+                }
+                
+                return true;
+            } else {
+                alert('Invalid email or password');
+                return false;
+            }
+        }
+        
+        // Register function
+        function register(userData) {
+            // In a real app, this would be an API call
+            const users = JSON.parse(localStorage.getItem('ekanyarit_users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === userData.email)) {
+                alert('User with this email already exists');
+                return false;
+            }
+            
+            // Add new user
+            users.push(userData);
+            localStorage.setItem('ekanyarit_users', JSON.stringify(users));
+            
+            // Auto login
+            appState.currentUser = userData;
+            localStorage.setItem('ekanyarit_current_user', JSON.stringify(userData));
+            updateHeader();
+            document.getElementById('register-modal').classList.remove('active');
+            
+            return true;
+        }
+        
+        // Logout function
+        function logout() {
+            appState.currentUser = null;
+            localStorage.removeItem('ekanyarit_current_user');
+            updateHeader();
+            
+            // If on profile page, redirect to home
+            if (document.getElementById('profile').classList.contains('active')) {
+                navigateToPage('home');
+            }
+        }
+        
+        // Update profile page with user data
+        function updateProfilePage() {
+            if (!appState.currentUser) return;
+            
+            document.getElementById('profile-name').textContent = `${appState.currentUser.firstName} ${appState.currentUser.lastName}`;
+            document.getElementById('profile-email').textContent = appState.currentUser.email;
+            document.getElementById('profile-avatar').textContent = 
+                `${appState.currentUser.firstName.charAt(0)}${appState.currentUser.lastName.charAt(0)}`;
+            
+            // Update form fields
+            document.getElementById('profile-first-name').value = appState.currentUser.firstName;
+            document.getElementById('profile-last-name').value = appState.currentUser.lastName;
+            document.getElementById('profile-email-input').value = appState.currentUser.email;
+            document.getElementById('profile-phone').value = appState.currentUser.phone || '';
+        }
+        
+        // Calculate booking details
+        function calculateBookingDetails() {
+            const checkIn = new Date(appState.bookingData.checkIn);
+            const checkOut = new Date(appState.bookingData.checkOut);
+            const timeDiff = checkOut.getTime() - checkIn.getTime();
+            const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            appState.bookingData.totalNights = nights;
+            appState.bookingData.totalAmount = nights * appState.rooms[appState.bookingData.roomType].price;
+            
+            // Update summary
+            document.getElementById('summary-room-type').textContent = appState.rooms[appState.bookingData.roomType].name;
+            document.getElementById('summary-check-in').textContent = appState.bookingData.checkIn;
+            document.getElementById('summary-check-out').textContent = appState.bookingData.checkOut;
+            document.getElementById('summary-nights').textContent = nights;
+            document.getElementById('summary-guests').textContent = appState.bookingData.guests;
+            document.getElementById('summary-total').textContent = `Ksh ${appState.bookingData.totalAmount.toLocaleString()}`;
+            
+            // Update confirmation
+            document.getElementById('confirmation-room-type').textContent = appState.rooms[appState.bookingData.roomType].name;
+            document.getElementById('confirmation-check-in').textContent = appState.bookingData.checkIn;
+            document.getElementById('confirmation-check-out').textContent = appState.bookingData.checkOut;
+            document.getElementById('confirmation-total').textContent = `Ksh ${appState.bookingData.totalAmount.toLocaleString()}`;
+        }
+        
+        // M-Pesa Payment Function
+        function processMpesaPayment(phoneNumber, amount, bookingRef) {
+            // In a real implementation, this would be an API call to your backend
+            // which would then integrate with the Safaricom M-Pesa API
+            
+            // For demo purposes, we'll simulate the payment process
+            return new Promise((resolve, reject) => {
+                // Show loading state
+                const proceedButton = document.getElementById('proceed-to-step-4');
+                proceedButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Payment...';
+                proceedButton.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // In a real implementation, you would:
+                    // 1. Send the payment request to your backend
+                    // 2. Your backend would call the M-Pesa STK Push API
+                    // 3. The customer would receive a prompt on their phone
+                    // 4. Your backend would confirm the payment
+                    
+                    // For demo, we'll assume payment is successful 90% of the time
+                    const isSuccess = Math.random() > 0.1;
+                    
+                    if (isSuccess) {
+                        resolve({
+                            success: true,
+                            transactionId: 'MP' + Date.now(),
+                            message: 'Payment successful'
+                        });
+                    } else {
+                        reject({
+                            success: false,
+                            message: 'Payment failed. Please try again.'
+                        });
+                    }
+                }, 3000);
+            });
+        }
+
+        // Email Notification Function
+        function sendBookingConfirmation(bookingData, userEmail) {
+            // In a real implementation, this would be an API call to your backend
+            // which would then send an email using a service like SendGrid, Mailgun, etc.
+            
+            // For demo purposes, we'll log the email details
+            console.log('Sending booking confirmation email to:', userEmail);
+            console.log('Booking details:', bookingData);
+            
+            // Email content template
+            const emailContent = `
+                Dear ${bookingData.guestDetails.firstName} ${bookingData.guestDetails.lastName},
+                
+                Thank you for your booking at Ekanyarit Hotel!
+                
+                Booking Details:
+                - Booking Reference: ${bookingData.bookingRef}
+                - Room Type: ${appState.rooms[bookingData.roomType].name}
+                - Check-in: ${bookingData.checkIn}
+                - Check-out: ${bookingData.checkOut}
+                - Total Amount: Ksh ${bookingData.totalAmount.toLocaleString()}
+                
+                We look forward to welcoming you!
+                
+                Best regards,
+                Ekanyarit Hotel Team
+            `;
+            
+            // In a real implementation, you would send this to your backend
+            // which would then send the actual email
+            // For now, we'll just log it
+            console.log('Email would be sent to:', userEmail);
+            console.log('Email content:', emailContent);
+            
+            // Also send a copy to the hotel owner
+            console.log('Sending copy to hotel owner: munyen.geofrey@gmail.com');
+        }
+
+        // Contact Form Email Function
+        function sendContactFormEmail(formData) {
+            // In a real implementation, this would send the contact form data to your email
+            console.log('Sending contact form email:', formData);
+            
+            // Send to the specified email address
+            const emailContent = `
+                New Contact Form Submission from Ekanyarit Hotel Website:
+                
+                Name: ${formData.name}
+                Email: ${formData.email}
+                Subject: ${formData.subject}
+                Message: ${formData.message}
+                
+                Received on: ${new Date().toLocaleString()}
+            `;
+            
+            // In a real implementation, you would send this to your backend
+            // For now, we'll just log it
+            console.log('Contact email would be sent to: munyen.geofrey@gmail.com');
+            console.log('Email content:', emailContent);
+        }
+        
+        // Initialize booking steps
+        function initBookingSteps() {
+            // Step 1: Room selection
+            document.querySelectorAll('.select-room-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const roomType = this.getAttribute('data-room');
+                    appState.bookingData.roomType = roomType;
+                    
+                    // Get dates from home page search
+                    const checkIn = document.getElementById('check-in').value;
+                    const checkOut = document.getElementById('check-out').value;
+                    const guests = document.getElementById('guests').value;
+                    
+                    appState.bookingData.checkIn = checkIn;
+                    appState.bookingData.checkOut = checkOut;
+                    appState.bookingData.guests = guests;
+                    
+                    calculateBookingDetails();
+                    
+                    // Move to step 2
+                    document.getElementById('step-1-content').style.display = 'none';
+                    document.getElementById('step-2-content').style.display = 'block';
+                    
+                    document.getElementById('step-1').classList.remove('active');
+                    document.getElementById('step-2').classList.add('active');
+                });
+            });
+            
+            // Step 2: Guest details navigation
+            document.getElementById('back-to-step-1').addEventListener('click', function() {
+                document.getElementById('step-2-content').style.display = 'none';
+                document.getElementById('step-1-content').style.display = 'block';
+                
+                document.getElementById('step-2').classList.remove('active');
+                document.getElementById('step-1').classList.add('active');
+            });
+            
+            document.getElementById('proceed-to-step-3').addEventListener('click', function() {
+                // Validate form
+                const form = document.getElementById('guest-details-form');
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+                
+                // Save guest details
+                appState.bookingData.guestDetails = {
+                    firstName: document.getElementById('first-name').value,
+                    lastName: document.getElementById('last-name').value,
+                    email: document.getElementById('guest-email').value,
+                    phone: document.getElementById('guest-phone').value,
+                    country: document.getElementById('guest-country').value,
+                    idNumber: document.getElementById('guest-id').value,
+                    specialRequests: document.getElementById('special-requests').value
+                };
+                
+                // Move to step 3
+                document.getElementById('step-2-content').style.display = 'none';
+                document.getElementById('step-3-content').style.display = 'block';
+                
+                document.getElementById('step-2').classList.remove('active');
+                document.getElementById('step-3').classList.add('active');
+            });
+            
+            // Step 3: Payment navigation
+            document.getElementById('back-to-step-2').addEventListener('click', function() {
+                document.getElementById('step-3-content').style.display = 'none';
+                document.getElementById('step-2-content').style.display = 'block';
+                
+                document.getElementById('step-3').classList.remove('active');
+                document.getElementById('step-2').classList.add('active');
+            });
+            
+            // Payment method selection
+            document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const proceedButton = document.getElementById('proceed-to-step-4');
+                    if (this.value === 'mpesa') {
+                        document.getElementById('mpesa-payment-form').style.display = 'block';
+                        document.getElementById('card-payment-form').style.display = 'none';
+                        proceedButton.textContent = 'Pay with M-Pesa';
+                    } else {
+                        document.getElementById('mpesa-payment-form').style.display = 'none';
+                        document.getElementById('card-payment-form').style.display = 'block';
+                        proceedButton.textContent = 'Complete Booking';
+                    }
+                });
+            });
+            
+            document.getElementById('proceed-to-step-4').addEventListener('click', async function() {
+                const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+                
+                if (paymentMethod === 'mpesa') {
+                    // Validate M-Pesa form
+                    const phoneInput = document.getElementById('mpesa-phone');
+                    if (!phoneInput.value) {
+                        phoneInput.focus();
+                        alert('Please enter your M-Pesa phone number');
+                        return;
+                    }
+                    
+                    // Process M-Pesa payment
+                    try {
+                        const paymentResult = await processMpesaPayment(
+                            phoneInput.value, 
+                            appState.bookingData.totalAmount,
+                            appState.bookingData.bookingRef
+                        );
+                        
+                        if (paymentResult.success) {
+                            // Save payment details
+                            appState.bookingData.paymentDetails = {
+                                method: 'mpesa',
+                                phoneNumber: phoneInput.value,
+                                transactionId: paymentResult.transactionId,
+                                amount: appState.bookingData.totalAmount
+                            };
+                            
+                            // Move to confirmation step
+                            proceedToConfirmation();
+                        } else {
+                            alert(paymentResult.message);
+                            // Reset button state
+                            document.getElementById('proceed-to-step-4').innerHTML = 'Pay with M-Pesa';
+                            document.getElementById('proceed-to-step-4').disabled = false;
+                        }
+                    } catch (error) {
+                        alert(error.message);
+                        // Reset button state
+                        document.getElementById('proceed-to-step-4').innerHTML = 'Pay with M-Pesa';
+                        document.getElementById('proceed-to-step-4').disabled = false;
+                    }
+                } else {
+                    // Validate card form
+                    const form = document.getElementById('card-payment-form');
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+                    
+                    // Save payment details
+                    appState.bookingData.paymentDetails = {
+                        method: 'card',
+                        cardName: document.getElementById('card-name').value,
+                        cardNumber: document.getElementById('card-number').value,
+                        expiryDate: document.getElementById('expiry-date').value,
+                        cvv: document.getElementById('cvv').value
+                    };
+                    
+                    // Move to confirmation step
+                    proceedToConfirmation();
+                }
+            });
+            
+            function proceedToConfirmation() {
+                // Move to step 4
+                document.getElementById('step-3-content').style.display = 'none';
+                document.getElementById('step-4-content').style.display = 'block';
+                
+                document.getElementById('step-3').classList.remove('active');
+                document.getElementById('step-4').classList.add('active');
+                
+                // Generate booking reference
+                const bookingRef = `EKH-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+                appState.bookingData.bookingRef = bookingRef;
+                appState.bookingData.bookingDate = new Date().toISOString().split('T')[0];
+                appState.bookingData.status = 'confirmed';
+                
+                // Update confirmation page with booking reference
+                document.getElementById('confirmation-booking-ref').textContent = bookingRef;
+                
+                // If user is logged in, save booking to their profile
+                if (appState.currentUser) {
+                    const userBookings = JSON.parse(localStorage.getItem('ekanyarit_user_bookings') || '{}');
+                    if (!userBookings[appState.currentUser.email]) {
+                        userBookings[appState.currentUser.email] = [];
+                    }
+                    
+                    userBookings[appState.currentUser.email].push(appState.bookingData);
+                    localStorage.setItem('ekanyarit_user_bookings', JSON.stringify(userBookings));
+                    
+                    // Send booking confirmation email
+                    sendBookingConfirmation(appState.bookingData, appState.currentUser.email);
+                } else {
+                    // Send booking confirmation to guest email
+                    sendBookingConfirmation(appState.bookingData, appState.bookingData.guestDetails.email);
+                }
+            }
+            
+            // Step 4: Return to home
+            document.getElementById('back-to-home').addEventListener('click', function() {
+                navigateToPage('home');
+                
+                // Reset booking steps
+                document.getElementById('step-4-content').style.display = 'none';
+                document.getElementById('step-1-content').style.display = 'block';
+                
+                document.getElementById('step-4').classList.remove('active');
+                document.getElementById('step-1').classList.add('active');
+            });
+        }
+        
+        // Initialize profile tabs
+        function initProfileTabs() {
+            document.querySelectorAll('.profile-menu a').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active tab
+                    document.querySelectorAll('.profile-menu a').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-profile-tab') + '-tab';
+                    document.querySelectorAll('.profile-tab').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            initMap();
+            
+            // Set default dates
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('check-in').valueAsDate = today;
+            document.getElementById('check-out').valueAsDate = tomorrow;
+            
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('ekanyarit_current_user');
+            if (savedUser) {
+                appState.currentUser = JSON.parse(savedUser);
+            }
+            
+            updateHeader();
+            initBookingSteps();
+            initProfileTabs();
+            
+            // Page navigation
+            document.querySelectorAll('.nav-link, .logo, .footer-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            });
+            
+            // Book now buttons
+            document.querySelectorAll('.book-room-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!appState.currentUser) {
+                        document.getElementById('login-modal').classList.add('active');
+                    } else {
+                        const roomType = this.getAttribute('data-room');
+                        appState.bookingData.roomType = roomType;
+                        
+                        // Get dates from home page search
+                        const checkIn = document.getElementById('check-in').value;
+                        const checkOut = document.getElementById('check-out').value;
+                        const guests = document.getElementById('guests').value;
+                        
+                        appState.bookingData.checkIn = checkIn;
+                        appState.bookingData.checkOut = checkOut;
+                        appState.bookingData.guests = guests;
+                        
+                        calculateBookingDetails();
+                        navigateToPage('booking');
+                    }
+                });
+            });
+            
+            // Check availability button
+            document.getElementById('check-availability-btn').addEventListener('click', function() {
+                navigateToPage('rooms');
+            });
+            
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                login(email, password);
+            });
+            
+            // Register form
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userData = {
+                    firstName: document.getElementById('register-first-name').value,
+                    lastName: document.getElementById('register-last-name').value,
+                    email: document.getElementById('register-email').value,
+                    phone: document.getElementById('register-phone').value,
+                    password: document.getElementById('register-password').value
+                };
+                
+                if (userData.password !== document.getElementById('register-confirm-password').value) {
+                    alert('Passwords do not match');
+                    return;
+                }
+                
+                register(userData);
+            });
+            
+            // Modal controls
+            document.getElementById('close-login-modal').addEventListener('click', function() {
+                document.getElementById('login-modal').classList.remove('active');
+            });
+            
+            document.getElementById('close-register-modal').addEventListener('click', function() {
+                document.getElementById('register-modal').classList.remove('active');
+            });
+            
+            document.getElementById('show-register').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('login-modal').classList.remove('active');
+                document.getElementById('register-modal').classList.add('active');
+            });
+            
+            document.getElementById('show-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('register-modal').classList.remove('active');
+                document.getElementById('login-modal').classList.add('active');
+            });
+            
+            // Contact form
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Send contact form email
+                sendContactFormEmail(formData);
+                
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
